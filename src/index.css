@@ -18,16 +18,73 @@
   --color-text: var(--theme-ink);
   --color-text-muted: var(--theme-ink-muted);
   --color-line: var(--theme-line);
-  --font-sans: "Gotham", "DIN Next LT Arabic", sans-serif;
-  --font-display: "Gotham", "DIN Next LT Arabic", sans-serif;
-  --font-mono: "Gotham", "DIN Next LT Arabic", sans-serif;
-  --font-ruqaa: "Phalls Khodkar", cursive;
+  --font-sans: "Gotham", "Cairo", sans-serif;
+  --font-display: "Gotham", "Cairo", sans-serif;
+  --font-mono: "Gotham", "Cairo", sans-serif;
+  --font-ruqaa: "Bellina", "Phalls Khodkar", cursive;
 }
 
 @font-face {
-  font-family: "DIN Next LT Arabic";
-  src: url("./assets/fonts/DINNextLTArabic-Regular-3.ttf") format("truetype");
-  font-weight: 100 900;
+  font-family: Cairo;
+  src: url("./assets/fonts/Cairo-ExtraLight.ttf") format("truetype");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cairo;
+  src: url("./assets/fonts/Cairo-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cairo;
+  src: url("./assets/fonts/Cairo-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cairo;
+  src: url("./assets/fonts/Cairo-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cairo;
+  src: url("./assets/fonts/Cairo-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cairo;
+  src: url("./assets/fonts/Cairo-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cairo;
+  src: url("./assets/fonts/Cairo-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cairo;
+  src: url("./assets/fonts/Cairo-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Bellina;
+  src: url("./assets/fonts/Bellina-Free.ttf") format("truetype");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -238,7 +295,7 @@ html {
 
 body {
   overflow-x: clip;
-  font-family: "Gotham", "DIN Next LT Arabic", sans-serif;
+  font-family: "Gotham", "Cairo", sans-serif;
   font-weight: 500;
   background-color: transparent;
   color: var(--theme-ink);
@@ -422,7 +479,7 @@ html[dir="ltr"] .page-hero__shade {
 
 .page-hero__kicker {
   margin: 0 0 0.85rem;
-  font-family: "Gotham", "DIN Next LT Arabic", sans-serif;
+  font-family: "Gotham", "Cairo", sans-serif;
   font-size: 12px;
   letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.72);
@@ -435,7 +492,7 @@ html[dir="ltr"] .page-hero__shade {
 .page-hero__title {
   margin: 0;
   max-width: 560px;
-  font-family: "Gotham", "DIN Next LT Arabic", sans-serif;
+  font-family: "Gotham", "Cairo", sans-serif;
   font-size: clamp(40px, 6vw, 84px);
   font-weight: 700;
   line-height: 1.1;
@@ -465,7 +522,7 @@ html[dir="ltr"] .page-hero__shade {
 .page-hero__desc {
   margin: 0;
   max-width: 34rem;
-  font-family: "Gotham", "DIN Next LT Arabic", sans-serif;
+  font-family: "Gotham", "Cairo", sans-serif;
   font-size: 1.05rem;
   line-height: 1.7;
   color: rgba(255, 255, 255, 0.8);
@@ -631,21 +688,21 @@ html[dir="ltr"] .page-hero__shade {
 }
 
 .font-display {
-  font-family: "Gotham", "DIN Next LT Arabic", sans-serif;
+  font-family: "Gotham", "Cairo", sans-serif;
 }
 
 .font-mono {
-  font-family: "Gotham", "DIN Next LT Arabic", sans-serif;
+  font-family: "Gotham", "Cairo", sans-serif;
 }
 
 .font-ruqaa {
-  font-family: "Phalls Khodkar", cursive;
+  font-family: "Bellina", "Phalls Khodkar", cursive;
   font-weight: 400;
   font-style: normal;
 }
 
 .font-body {
-  font-family: "Gotham", "DIN Next LT Arabic", sans-serif;
+  font-family: "Gotham", "Cairo", sans-serif;
 }
 
 a,
@@ -956,7 +1013,7 @@ footer {
 .article-body-dark h3,
 .article-body-dark strong {
   color: #ffffff;
-  font-family: "Gotham", "DIN Next LT Arabic", sans-serif;
+  font-family: "Gotham", "Cairo", sans-serif;
 }
 
 .article-body-dark ul > li::before {
@@ -1707,7 +1764,7 @@ html[dir="ltr"] .ix-link::before,
 .curtain-card__title {
   margin: 0;
   color: #fff;
-  font-family: "Gotham", "DIN Next LT Arabic", sans-serif;
+  font-family: "Gotham", "Cairo", sans-serif;
   font-size: clamp(1.25rem, 2vw, 1.7rem);
   font-weight: 700;
   line-height: 1.25;
