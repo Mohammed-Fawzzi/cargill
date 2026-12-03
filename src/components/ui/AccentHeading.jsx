@@ -1,5 +1,12 @@
 import React, { useMemo } from "react";
 
+const SCRIPT_WORDS = ["ننمو", "لنمو", "انمو"];
+
+function isScriptWord(value) {
+  const word = String(value || "").replace(/[؟?,.،!]/g, "");
+  return SCRIPT_WORDS.some((item) => word === item);
+}
+
 function splitAccent(text, accentWord) {
   const raw = String(text || "").trim();
   if (!raw) return [];
@@ -25,7 +32,7 @@ function splitAccent(text, accentWord) {
   }
   return parts.map((part, index) => ({
     text: part,
-    accent: index === lastIndex,
+    accent: index === lastIndex || isScriptWord(part),
   }));
 }
 
