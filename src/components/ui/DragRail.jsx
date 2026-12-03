@@ -8,7 +8,7 @@ export default function DragRail({
   trackClassName = "",
   dots = false,
 }) {
-  const { railRef, cursorRef, cursorOn, enabled } = useDragRail();
+  const { railRef, enabled } = useDragRail();
   const { reducedMotion } = useMotionPrefs();
   const [active, setActive] = useState(0);
   const [count, setCount] = useState(0);
@@ -74,30 +74,6 @@ export default function DragRail({
       >
         {children}
       </div>
-      {enabled ? (
-        <div
-          ref={cursorRef}
-          className={`drag-rail__cursor pointer-events-none fixed top-0 left-0 z-50 grid h-11 w-11 place-items-center rounded-full bg-white text-[#0A0820] shadow-[0_6px_18px_rgba(10,8,32,0.16)] transition-opacity duration-300 ${
-            cursorOn ? "opacity-100" : "opacity-0"
-          }`}
-          aria-hidden="true"
-        >
-          <svg
-            viewBox="0 0 64 24"
-            className="block h-3 w-7"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M8 12h48M8 12 15 6M8 12l7 6M56 12l-7-6M56 12l-7 6"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
-      ) : null}
       {dots && count > 1 ? (
         <div
           className="mt-6 flex items-center justify-center gap-2"

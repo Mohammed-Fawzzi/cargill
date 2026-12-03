@@ -140,7 +140,6 @@ function MoreMenu({ locale, onNavigate }) {
   const items = [
     { to: "/events", label: t(UI.nav.events, locale) },
     { to: "/contact", label: t(UI.nav.contact, locale) },
-    { to: "/finder", label: t(UI.findSolution, locale) },
   ];
 
   return (
@@ -469,11 +468,6 @@ export default function Navbar() {
     (item) => isWide || !item.compactHide,
   );
 
-  const menuLinks = [
-    ...navLinks,
-    { to: "/finder", label: t(UI.findSolution, locale) },
-  ];
-
   return (
     <>
       <nav
@@ -529,14 +523,7 @@ export default function Navbar() {
                   />
                 ),
               )}
-              {isWide ? (
-                <NavItem
-                  to="/finder"
-                  label={t(UI.findSolution, locale)}
-                  solid
-                  onNavigate={closeMenu}
-                />
-              ) : (
+              {isWide ? null : (
                 <MoreNavItem label={t(UI.nav.more, locale)} solid>
                   <MoreMenu locale={locale} onNavigate={closeMenu} />
                 </MoreNavItem>
@@ -614,7 +601,7 @@ export default function Navbar() {
         open={isMenuOpen}
         onClose={closeMenu}
         origin={menuOrigin}
-        links={menuLinks}
+        links={navLinks}
       />
     </>
   );

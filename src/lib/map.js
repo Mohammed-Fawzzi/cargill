@@ -12,7 +12,7 @@ function roadPin(raw) {
   const text = String(raw || "");
   if (text.startsWith("http")) return null;
   if (
-    text.includes("الكيلو 13") &&
+    (text.includes("الكيلو 12") || text.includes("الكيلو 13")) &&
     text.includes("الزراعي") &&
     text.includes("الإسكندرية")
   ) {

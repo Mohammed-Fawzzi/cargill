@@ -532,8 +532,8 @@ export default function About() {
     if (about) {
       steps.push({
         id: "about",
-        label: t(UI.whoWeAre, locale),
-        title: titleText,
+        label: "",
+        title: t(UI.whoWeAre, locale),
         body: about,
       });
     }
@@ -554,7 +554,7 @@ export default function About() {
       });
     }
     return steps;
-  }, [about, vision, mission, locale, titleText]);
+  }, [about, vision, mission, locale]);
 
   const aboutImages = useMemo(() => {
     const list = [];

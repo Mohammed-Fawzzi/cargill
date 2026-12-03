@@ -381,16 +381,14 @@ export default function Contact() {
                       </div>
                     ) : null}
 
-                    {hoursLine ? (
-                      <div>
-                        <span className="block text-[11px] font-semibold tracking-wide text-white/45 uppercase">
-                          {t(UI.workingHours, locale)}
-                        </span>
-                        <p className="mt-1.5 text-[15px] leading-relaxed text-white">
-                          {hoursLine}
-                        </p>
-                      </div>
-                    ) : null}
+                    <div>
+                      <span className="block text-[11px] font-semibold tracking-wide text-white/45 uppercase">
+                        {t(UI.workingHours, locale)}
+                      </span>
+                      <p className="mt-1.5 text-[15px] leading-relaxed text-white">
+                        {t(UI.hoursValue, locale)}
+                      </p>
+                    </div>
 
                     {socials.length ? (
                       <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 bg-[#1F1D35]/60 p-4 text-sm">

@@ -94,27 +94,15 @@ export default function CategoryStrip({ ready = true }) {
                   aria-hidden="true"
                 />
               ) : null}
-              <div className="absolute inset-0 bg-[#0A0820]/40" />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-[#0A0820]/75 via-[#0A0820]/15 to-transparent"
-                aria-hidden="true"
-              />
-              {isActive ? (
-                <div
-                  className="absolute inset-0 bg-[radial-gradient(circle_at_75%_40%,rgba(140,198,63,0.18),transparent_55%)]"
-                  aria-hidden="true"
-                />
-              ) : null}
-
               <span
-                className="relative font-mono text-[10px] text-brand-lime sm:text-[13px]"
+                className="relative font-mono text-[10px] text-brand-lime drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)] sm:text-[13px]"
                 dir="ltr"
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
               <div className="relative min-w-0">
                 <p
-                  className={`font-display font-extrabold leading-snug transition-colors group-hover:text-brand-lime ${
+                  className={`font-display font-extrabold leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] transition-colors group-hover:text-brand-lime ${
                     isActive
                       ? "text-[13px] sm:text-[26px] md:text-[40px]"
                       : "text-[11px] sm:text-xl md:text-[26px]"

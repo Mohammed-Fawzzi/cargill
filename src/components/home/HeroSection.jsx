@@ -292,20 +292,6 @@ export default function HeroSection({
         </div>
 
         <div className="relative z-30 mx-auto flex min-h-[min(860px,100svh)] max-w-[1320px] flex-col px-4 pb-[170px] pt-[calc(var(--navbar-height)+var(--ticker-height)+2.75rem)] sm:px-6 md:pb-[200px] md:pt-[calc(var(--navbar-height)+var(--ticker-height)+3.25rem)]">
-          <motion.p
-            className="max-w-full break-words font-mono text-[12px] tracking-[0.16em] text-brand-lime sm:text-[13px] sm:tracking-[3px]"
-            dir="ltr"
-            initial={false}
-            animate={
-              entered
-                ? { opacity: 1, y: 0 }
-                : { opacity: 0, y: 12 }
-            }
-            transition={{ duration: 0.4, delay, ease: SPROUT }}
-          >
-            § 01 — FIELD PROFILE · ALEXANDRIA, EGYPT
-          </motion.p>
-
           {title ? (
             <HeadlineReveal
               text={title}

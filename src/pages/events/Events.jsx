@@ -1,5 +1,4 @@
-import React, { useCallback, useEffect, useMemo } from "react";
-import { useSearchParams } from "react-router-dom";
+import React, { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import Seo from "@/components/seo/Seo";
 import Loading from "@/components/loading/Loading";
@@ -17,13 +16,6 @@ import { eventDayKey } from "@/lib/time";
 import { resolveCompanySocial } from "@/utils/social";
 import { t } from "@/lib/i18n";
 import { UI } from "@/data/uiCopy";
-import SlidingTabs from "@/components/ui/SlidingTabs";
-
-const FILTERS = [
-  ["all", UI.allEvents],
-  ["upcoming", UI.upcoming],
-  ["ended", UI.ended],
-];
 
 function sortUpcoming(list) {
   return [...list].sort((a, b) => {
@@ -43,8 +35,6 @@ export default function Events() {
   const { locale } = useLocale();
   const { contact } = useSiteData();
   const sectionQuery = useHomepageSection("events");
-  const [params, setParams] = useSearchParams();
-  const filter = params.get("status") || "all";
 
   const eventsQuery = useQuery({
     queryKey: ["cms", "events"],
@@ -54,45 +44,14 @@ export default function Events() {
 
   const events = useMemo(() => eventsQuery.data || [], [eventsQuery.data]);
 
-  const updateParams = useCallback(
-    (patch) => {
-      const next = new URLSearchParams(params);
-      Object.entries(patch).forEach(([key, value]) => {
-        const clear = !value || (key === "status" && value === "all");
-        if (clear) next.delete(key);
-        else next.set(key, value);
-      });
-      setParams(next, { replace: true });
-    },
-    [params, setParams],
-  );
-
-  const filtered = useMemo(() => {
-    if (filter === "all") return events;
-    return events.filter((item) => item.status === filter);
-  }, [events, filter]);
-
   const upcomingItems = useMemo(
-    () => sortUpcoming(filtered.filter((item) => item.status === "upcoming")),
-    [filtered],
-  );
-  const pastItems = useMemo(
-    () => sortPast(filtered.filter((item) => item.status === "ended")),
-    [filtered],
-  );
-
-  const counts = useMemo(
-    () => ({
-      all: events.length,
-      upcoming: events.filter((item) => item.status === "upcoming").length,
-      ended: events.filter((item) => item.status === "ended").length,
-    }),
+    () => sortUpcoming(events.filter((item) => item.status === "upcoming")),
     [events],
   );
-
-  const setFilter = (nextFilter) => {
-    updateParams({ status: nextFilter });
-  };
+  const pastItems = useMemo(
+    () => sortPast(events.filter((item) => item.status === "ended")),
+    [events],
+  );
 
   const eventCovers = events.map((item) => item.imageUrl).filter(Boolean);
   const hero = resolvePageHero({
@@ -110,13 +69,6 @@ export default function Events() {
     (item) => item.id === "facebook",
   );
 
-  const emptyMessage =
-    filter === "upcoming"
-      ? t(UI.noUpcomingEvents, locale)
-      : filter === "ended"
-        ? t(UI.noPastEvents, locale)
-        : t(UI.noEvents, locale);
-
   const heroImage = hero.imageUrl || "";
   const heroVideo = hero.videoUrl;
   const heroVideos = hero.videoUrls;
@@ -125,7 +77,6 @@ export default function Events() {
   }, [sectionQuery.data?.imageUrl]);
   const pending = eventsQuery.isPending || sectionQuery.isPending;
   const error = eventsQuery.isError;
-  const showSplit = filter === "all";
 
   return (
     <>
@@ -155,47 +106,10 @@ export default function Events() {
             ]}
           />
 
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <SlidingTabs
-              rounded
-              value={filter}
-              onChange={setFilter}
-              trackClassName="bg-[#1B1931] p-1.5"
-              items={FILTERS.map(([key, label]) => ({
-                id: key,
-                label: t(label, locale),
-                count: counts[key] || 0,
-              }))}
-              renderLabel={(item, active) => (
-                <>
-                  {item.label}
-                  <span
-                    className={`ms-1 text-[11px] ${active ? "opacity-80" : "text-brand-lime/80"
-                      }`}
-                  >
-                    ({item.count})
-                  </span>
-                </>
-              )}
-            />
-          </div>
-
           <section className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6 md:py-14">
-            {filtered.length === 0 ? (
-              <div className="space-y-4">
-                <EmptyState message={emptyMessage} />
-                {filter === "upcoming" && facebook?.url ? (
-                  <a
-                    href={facebook.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex border-b border-brand-lime pb-0.5 text-white transition-colors hover:text-brand-lime"
-                  >
-                    {t(UI.followFacebook, locale)}
-                  </a>
-                ) : null}
-              </div>
-            ) : showSplit ? (
+            {events.length === 0 ? (
+              <EmptyState message={t(UI.noEvents, locale)} />
+            ) : (
               <>
                 <div className="space-y-8">
                   {upcomingItems.map((item) => (
@@ -235,14 +149,6 @@ export default function Events() {
                   )}
                 </div>
               </>
-            ) : (
-              <div className="space-y-8">
-                {(filter === "upcoming" ? upcomingItems : pastItems).map(
-                  (item) => (
-                    <EventAgendaRow key={item.id} item={item} />
-                  ),
-                )}
-              </div>
             )}
           </section>
 

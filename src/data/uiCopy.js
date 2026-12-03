@@ -56,7 +56,7 @@ export const UI = {
   clearFilters: { ar: "مسح الفلاتر", en: "Clear filters" },
   viewDetails: { ar: "عرض التفاصيل", en: "View details" },
   productsIntro: {
-    ar: "حلول زراعية متكاملة لحماية المحصول وتغذية النبات.",
+    ar: "نزرع الثقة لنحصد المستقبل.",
     en: "Integrated solutions for crop protection and plant nutrition.",
   },
   resultsCount: { ar: "نتيجة", en: "results" },
@@ -118,6 +118,7 @@ export const UI = {
     ar: "مقالات إرشادية وملاحظات عملية من الحقل للمزارع.",
     en: "Practical agronomy notes and field guidance for growers.",
   },
+  agriInfoTitle: { ar: "معلومات زراعية", en: "Agricultural information" },
   backToArticles: { ar: "كل المقالات", en: "All articles" },
   relatedArticles: { ar: "مقالات ذات صلة", en: "Related articles" },
   moreFieldArticles: {
@@ -213,9 +214,10 @@ export const UI = {
   sendUsMessage: { ar: "أرسل لنا رسالة", en: "Send us a message" },
   otherPhones: { ar: "أرقام أخرى", en: "Other numbers" },
   workingHours: { ar: "المواعيد", en: "Hours" },
+  hoursValue: { ar: "من 9 إلى 12", en: "9 to 12" },
   alexMapAddress: {
-    ar: "الكيلو 13، طريق الإسكندرية–القاهرة الزراعي، بجوار مدرسة مصر الحديثة، الإسكندرية",
-    en: "Km 13, Alexandria–Cairo Agricultural Road, next to Misr Modern School, Alexandria",
+    ar: "الكيلو 12، طريق الإسكندرية–القاهرة الزراعي، بجوار مدرسة مصر الحديثة، الإسكندرية",
+    en: "Km 12, Alexandria–Cairo Agricultural Road, next to Misr Modern School, Alexandria",
   },
 
   send: { ar: "إرسال", en: "Send" },
@@ -300,10 +302,10 @@ export const UI = {
   readFieldGuide: { ar: "قراءة المقال", en: "Read article" },
   activeIngredientLabel: { ar: "المادة الفعالة", en: "Active ingredient" },
   whatsapp: { ar: "واتساب", en: "WhatsApp" },
-  askAgronomist: { ar: "اسأل مهندس زراعي", en: "Ask an agronomist" },
+  askAgronomist: { ar: "اسأل مبيعات", en: "Ask sales" },
   askAgronomistMessage: {
-    ar: "مرحباً، أودّ استشارة مهندس زراعي بشأن محصولي.",
-    en: "Hi, I'd like to ask an agronomist about my crop.",
+    ar: "مرحباً، أودّ التواصل مع المبيعات.",
+    en: "Hi, I'd like to speak with sales.",
   },
   imInterested: { ar: "أنا مهتم", en: "I'm interested" },
   needHelp: { ar: "هل تحتاج مساعدة؟", en: "Need help?" },

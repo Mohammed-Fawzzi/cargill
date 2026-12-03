@@ -1799,20 +1799,6 @@ html[dir="ltr"] .curtain-frame:active > .cover-cta .cover-cta__glyph:last-child,
   -webkit-user-select: none;
 }
 
-.drag-rail__track--active .ix-card,
-.drag-rail__track--active .curtain-card,
-.drag-rail__track--active > * {
-  cursor: none;
-}
-
-.drag-rail__track--active a[href^="http"],
-.drag-rail__track--active a[target="_blank"],
-.drag-rail__track--active button,
-.drag-rail__track--active .split-btn,
-.drag-rail__track--active .ix-icon-btn {
-  cursor: pointer;
-}
-
 .nav-mobile-capsule {
   position: fixed;
   z-index: 45;
@@ -1985,16 +1971,6 @@ html[dir="ltr"] .curtain-frame:active > .cover-cta .cover-cta__glyph:last-child,
     transform: none !important;
   }
 
-  .drag-rail__cursor {
-    display: none !important;
-  }
-
-  .drag-rail__track--active,
-  .drag-rail__track--active a,
-  .drag-rail__track--active button,
-  .drag-rail__track--active .ix-card__media {
-    cursor: auto;
-  }
 }
 
 .reveal-heading__done {

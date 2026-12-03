@@ -72,6 +72,7 @@ export async function getCompanyContact() {
     .filter((item) => item.includes("@"));
   const legacyEmail = asString(data.email);
   const socialLinks = readStringList(data.socialLinks);
+  const address = readLocalized(data, "address");
 
   return {
     companyName: readLocalized(data, "companyName"),
@@ -87,7 +88,10 @@ export async function getCompanyContact() {
     heading: readLocalized(data, "heading"),
     subtitle: readLocalized(data, "subtitle"),
     description: readLocalized(data, "description"),
-    address: readLocalized(data, "address"),
+    address: {
+      ar: address.ar.replaceAll("الكيلو 13", "الكيلو 12").replaceAll("كيلو 13", "كيلو 12"),
+      en: address.en.replace(/km\s*13/gi, "Km 12"),
+    },
     phones,
     emails: emails.length > 0 ? emails : legacyEmail ? [legacyEmail] : [],
     social: readSocial(data.social, socialLinks),

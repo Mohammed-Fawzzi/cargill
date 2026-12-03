@@ -152,9 +152,7 @@ function FilmStage({ slides, locale, phone, live = false }) {
           {slides.map((slide, index) => {
             const name = t(slide.name, locale);
             const overview = plainText(t(slide.overview, locale));
-            const message = name
-              ? `${t(UI.askAgronomistMessage, locale)}\n${name}`
-              : t(UI.askAgronomistMessage, locale);
+            const message = `${t(UI.askAgronomistMessage, locale)}\n${name}`;
             const waHref = toWhatsAppHref(phone, message);
             return (
               <div
@@ -174,10 +172,10 @@ function FilmStage({ slides, locale, phone, live = false }) {
                 ) : null}
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <SplitArrowButton
-                    to={`/products?section=${slide.id}`}
+                    to={slide.to}
                     className="min-h-10"
                   >
-                    {t(UI.nav.products, locale)}
+                    {t(slide.cta, locale)}
                   </SplitArrowButton>
                   {waHref ? (
                     <SplitArrowButton
@@ -229,10 +227,21 @@ export default function CategoryFilm() {
     staleTime: 1000 * 60 * 5,
   });
 
-  const slides = useMemo(
-    () => buildSlides(categoriesQuery.data, productsQuery.data),
-    [categoriesQuery.data, productsQuery.data],
-  );
+  const slides = useMemo(() => {
+    const cover = buildSlides(categoriesQuery.data, productsQuery.data)[0];
+    if (!cover) return [];
+    return [
+      {
+        id: "agri-info",
+        name: UI.agriInfoTitle,
+        overview: UI.articlesIntro,
+        image: cover.image,
+        video: cover.image ? "" : cover.video,
+        to: "/articles",
+        cta: UI.nav.articles,
+      },
+    ];
+  }, [categoriesQuery.data, productsQuery.data]);
   const phone = contact?.phones?.[0] || "";
   const pinned = !reducedMotion && slides.length > 1;
 

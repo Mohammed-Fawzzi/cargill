@@ -1,16 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import useMotionPrefs from "@/hooks/useMotionPrefs";
 
-const LERP = 0.2;
 const FRICTION = 0.95;
 const MIN_VELOCITY = 0.08;
-
-function isCardTarget(target) {
-  return Boolean(
-    target instanceof Element &&
-      target.closest(".ix-card, .curtain-card, .drag-rail__track > *"),
-  );
-}
 
 function isActionTarget(target) {
   if (!(target instanceof Element)) return false;
@@ -22,9 +14,8 @@ function isActionTarget(target) {
 }
 
 export default function useDragRail() {
-  const { reducedMotion, finePointer } = useMotionPrefs();
+  const { reducedMotion } = useMotionPrefs();
   const railRef = useRef(null);
-  const cursorRef = useRef(null);
   const drag = useRef({
     active: false,
     startX: 0,
@@ -34,31 +25,17 @@ export default function useDragRail() {
     velocity: 0,
     moved: false,
   });
-  const cursor = useRef({ x: 0, y: 0, tx: 0, ty: 0, visible: false });
   const rafRef = useRef(0);
-  const [cursorOn, setCursorOn] = useState(false);
   const enabled = !reducedMotion;
-
-  const setCursorVisible = (visible) => {
-    cursor.current.visible = visible;
-    setCursorOn(visible);
-  };
 
   const tick = useCallback(() => {
     const node = railRef.current;
-    const cursorNode = cursorRef.current;
     const state = drag.current;
 
     if (node && !state.active && Math.abs(state.velocity) > MIN_VELOCITY) {
       node.scrollLeft -= state.velocity;
       state.velocity *= FRICTION;
       if (Math.abs(state.velocity) <= MIN_VELOCITY) state.velocity = 0;
-    }
-
-    if (cursorNode && cursor.current.visible) {
-      cursor.current.tx += (cursor.current.x - cursor.current.tx) * LERP;
-      cursor.current.ty += (cursor.current.y - cursor.current.ty) * LERP;
-      cursorNode.style.transform = `translate3d(${cursor.current.tx}px, ${cursor.current.ty}px, 0) translate(-50%, -50%)`;
     }
 
     rafRef.current = window.requestAnimationFrame(tick);
@@ -92,13 +69,6 @@ export default function useDragRail() {
     };
 
     const onPointerMove = (event) => {
-      cursor.current.x = event.clientX;
-      cursor.current.y = event.clientY;
-
-      const overCard = isCardTarget(event.target);
-      const overAction = isActionTarget(event.target);
-      setCursorVisible(finePointer && overCard && !overAction);
-
       if (!drag.current.active) return;
       const dx = event.clientX - drag.current.startX;
       if (Math.abs(dx) > 6) drag.current.moved = true;
@@ -135,7 +105,6 @@ export default function useDragRail() {
     };
 
     const onLeave = () => {
-      setCursorVisible(false);
       drag.current.active = false;
     };
 
@@ -154,7 +123,7 @@ export default function useDragRail() {
       node.removeEventListener("click", onClickCapture, true);
       node.removeEventListener("pointerleave", onLeave);
     };
-  }, [enabled, finePointer]);
+  }, [enabled]);
 
-  return { railRef, cursorRef, cursorOn, enabled };
+  return { railRef, enabled };
 }
