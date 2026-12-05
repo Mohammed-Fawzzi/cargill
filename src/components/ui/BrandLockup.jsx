@@ -5,7 +5,7 @@ import BrandSlogan from "@/components/ui/BrandSlogan";
 export default function BrandLockup({
   className = "inline-flex flex-col items-start gap-3",
   logoClassName = "h-14 w-auto max-w-[7rem] object-contain",
-  sloganClassName = "text-lg font-bold leading-snug text-white md:text-xl",
+  sloganClassName = "h-9 w-auto max-w-[16rem] object-contain object-right md:h-10",
   alt = "",
   variant = "white",
   loading,
@@ -18,7 +18,12 @@ export default function BrandLockup({
         loading={loading}
         className={logoClassName}
       />
-      <BrandSlogan className={sloganClassName} />
+      <BrandSlogan
+        variant={variant}
+        alt={alt}
+        loading={loading}
+        className={sloganClassName}
+      />
     </div>
   );
 }

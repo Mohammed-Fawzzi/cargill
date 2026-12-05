@@ -21,7 +21,7 @@ export default function Loading({ label }) {
           loading="eager"
           className="inline-flex flex-col items-center gap-3 text-center"
           logoClassName="h-14 w-auto max-w-full object-contain sm:h-16"
-          sloganClassName="text-base font-bold leading-snug text-white sm:text-lg"
+          sloganClassName="h-8 w-auto max-w-[18rem] object-contain sm:h-9"
         />
       </div>
       <div className="mt-5 flex h-2 items-center gap-1.5" aria-hidden="true">

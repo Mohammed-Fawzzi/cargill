@@ -162,7 +162,7 @@ export default function Footer() {
               <BrandLockup
                 alt={companyName || title}
                 logoClassName="h-12 w-auto max-w-[140px] object-contain"
-                sloganClassName="max-w-[16rem] text-base font-bold leading-snug text-white"
+                sloganClassName="h-8 w-auto max-w-[240px] object-contain object-right"
               />
             </Link>
             {description ? (
