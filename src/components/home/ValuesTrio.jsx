@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll } from "framer-motion";
 import AccentHeading from "@/components/ui/AccentHeading";
+import BrandSlogan from "@/components/ui/BrandSlogan";
 import ScrollWords from "@/components/ui/ScrollWords";
 import { useLocale } from "@/context/LocaleContext";
 import { useSiteData } from "@/context/SiteDataContext";
@@ -61,9 +62,10 @@ export default function ValuesTrio() {
             <p className="text-xs font-medium tracking-wide text-brand-lime">
               {t(UI.fieldEgypt, locale)}
             </p>
-            <h3 className="mt-4 font-display text-2xl font-bold leading-snug text-white md:text-3xl">
-              {t(UI.productsIntro, locale)}
-            </h3>
+            <BrandSlogan
+              variant="white"
+              className="mt-5 h-12 w-auto max-w-full object-contain object-right md:h-14"
+            />
 
             {points.length ? (
               <ul className="mt-8 space-y-5 border-t border-white/10 pt-6">

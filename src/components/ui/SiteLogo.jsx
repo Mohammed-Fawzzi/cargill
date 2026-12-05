@@ -2,8 +2,8 @@ import React from "react";
 import { t } from "@/lib/i18n";
 import { useLocale } from "@/context/LocaleContext";
 import { useSiteData } from "@/context/SiteDataContext";
-import logoCargill from "@/assets/logo-cargill.png";
-import logoCargillWhite from "@/assets/logo-cargill-white.png";
+import logoCa from "@/assets/logo-ca.png";
+import logoCaWhite from "@/assets/logo-ca-white.png";
 
 export default function SiteLogo({
   className = "h-12 w-auto object-contain",
@@ -15,9 +15,7 @@ export default function SiteLogo({
   const { contact } = useSiteData();
   const name = t(contact?.companyName, locale);
   const resolved = variant === "auto" ? "white" : variant;
-  const fallback = resolved === "white" ? logoCargillWhite : logoCargill;
-  const src =
-    resolved === "white" ? fallback : contact?.logoUrl || fallback;
+  const src = resolved === "white" ? logoCaWhite : logoCa;
 
   return (
     <img

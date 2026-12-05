@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { animate, motion } from "framer-motion";
-import LogoTriangle from "@/components/ui/LogoTriangle";
+import SiteLogo from "@/components/ui/SiteLogo";
 import { useLenis } from "@/components/layout/LenisProvider";
 import {
   getIntroTimings,
@@ -295,10 +295,10 @@ export default function HomepageIntro({ tiles, onComplete }) {
           ease: timings.ease,
         }}
       >
-        <LogoTriangle className="h-8 w-9 sm:h-9 sm:w-10" />
-        <span className="font-display text-[28px] font-black tracking-tight text-white sm:text-[34px]">
-          كارجيل
-        </span>
+        <SiteLogo
+          variant="white"
+          className="h-10 w-auto max-w-[7rem] object-contain sm:h-12 sm:max-w-[8.5rem]"
+        />
       </motion.div>
 
       {armed && phase !== "boot" ? (

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { motion, useInView } from "framer-motion";
 import SiteLogo from "@/components/ui/SiteLogo";
+import BrandSlogan from "@/components/ui/BrandSlogan";
 import RollLink from "@/components/ui/RollLink";
 import { NAV_LINKS } from "@constants/navLinks";
 import { useLocale } from "@/context/LocaleContext";
@@ -162,9 +163,13 @@ export default function Footer() {
               <SiteLogo
                 variant="white"
                 alt={companyName || title}
-                className="h-10 w-auto max-w-[180px] object-contain"
+                className="h-12 w-auto max-w-[140px] object-contain"
               />
             </Link>
+            <BrandSlogan
+              variant="white"
+              className="h-8 w-auto max-w-[240px] object-contain object-right"
+            />
             {description ? (
               <p className="max-w-sm text-xs leading-relaxed text-white/45">
                 {description}
