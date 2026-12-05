@@ -344,7 +344,7 @@ export default function Footer() {
 
         <div
           ref={brandRef}
-          className="text-clip-safe pointer-events-none relative px-2 pb-4 pt-10 text-center font-cairo text-[clamp(3rem,10vw,7rem)] font-semibold leading-snug text-white/[0.04]"
+          className="text-clip-safe pointer-events-none relative px-2 pb-4 pt-10 text-center font-slogan text-[clamp(3rem,10vw,7rem)] font-extrabold leading-snug text-white/[0.04]"
           aria-hidden="true"
         >
           <BrandWordReveal
