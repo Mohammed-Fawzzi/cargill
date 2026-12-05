@@ -57,7 +57,11 @@ export const UI = {
   viewDetails: { ar: "عرض التفاصيل", en: "View details" },
   productsIntro: {
     ar: "نزرع الثقة لنحصد المستقبل",
-    en: "We sow trust to harvest the future",
+    en: "We cultivate trust to harvest the future",
+  },
+  brandSlogan: {
+    ar: "نزرع الثقة لنحصد المستقبل",
+    en: "We cultivate trust to harvest the future",
   },
   resultsCount: { ar: "نتيجة", en: "results" },
   productsCount: { ar: "منتج", en: "products" },

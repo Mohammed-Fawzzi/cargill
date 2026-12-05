@@ -2,8 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { motion, useInView } from "framer-motion";
-import SiteLogo from "@/components/ui/SiteLogo";
-import BrandSlogan from "@/components/ui/BrandSlogan";
+import BrandLockup from "@/components/ui/BrandLockup";
 import RollLink from "@/components/ui/RollLink";
 import { NAV_LINKS } from "@constants/navLinks";
 import { useLocale } from "@/context/LocaleContext";
@@ -159,17 +158,13 @@ export default function Footer() {
             active={active}
             reducedMotion={reducedMotion}
           >
-            <Link to="/" className="inline-flex" dir="ltr">
-              <SiteLogo
-                variant="white"
+            <Link to="/" className="inline-flex">
+              <BrandLockup
                 alt={companyName || title}
-                className="h-12 w-auto max-w-[140px] object-contain"
+                logoClassName="h-12 w-auto max-w-[140px] object-contain"
+                sloganClassName="max-w-[16rem] text-base font-bold leading-snug text-white"
               />
             </Link>
-            <BrandSlogan
-              variant="white"
-              className="h-8 w-auto max-w-[240px] object-contain object-right"
-            />
             {description ? (
               <p className="max-w-sm text-xs leading-relaxed text-white/45">
                 {description}

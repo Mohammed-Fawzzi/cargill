@@ -7,6 +7,7 @@ import CategoryStrip from "@/components/home/CategoryStrip";
 import HeroMedia from "@/components/ui/HeroMedia";
 import { useLocale } from "@/context/LocaleContext";
 import { useSiteData } from "@/context/SiteDataContext";
+import brandBanner from "@/assets/brand-banner.jpg";
 import { HERO_VIDEO_URL } from "@/config/media";
 import { toWhatsAppHref } from "@/lib/phone";
 import { t } from "@/lib/i18n";
@@ -73,7 +74,7 @@ function HeroPoster({ src, animate, entered, reducedMotion }) {
         width={1920}
         loading="eager"
         fetchPriority="high"
-        className="h-full w-full object-cover object-center"
+        className="h-full w-full object-cover object-top"
         aria-hidden="true"
       />
     </motion.div>
@@ -102,10 +103,15 @@ export default function HeroSection({
   });
 
   const slides = useMemo(() => section?.data?.slides || [], [section?.data?.slides]);
-  const images = useMemo(
-    () => slides.map((item) => item?.imageUrl).filter(Boolean),
-    [slides],
-  );
+  const images = useMemo(() => {
+    const fromSlides = slides.map((item) => item?.imageUrl).filter(Boolean);
+    const sectionImage =
+      typeof section?.data?.imageUrl === "string"
+        ? section.data.imageUrl.trim()
+        : "";
+    const list = [brandBanner, sectionImage, ...fromSlides].filter(Boolean);
+    return list.filter((src, index) => list.indexOf(src) === index);
+  }, [slides, section?.data?.imageUrl]);
   const videoItems = useMemo(() => {
     const fromSlides = slides
       .map((item, index) => {
@@ -148,7 +154,7 @@ export default function HeroSection({
       getDrivePosterUrl(first?.videoUrl || "") ||
       images[0] ||
       section?.data?.imageUrl ||
-      ""
+      brandBanner
     );
   }, [videoItems, images, section?.data?.imageUrl, videoPosterUrl]);
   const headlineSlide = slides.find((item) => t(item?.title, locale)) || slides[0];

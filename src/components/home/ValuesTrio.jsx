@@ -2,9 +2,8 @@ import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll } from "framer-motion";
 import AccentHeading from "@/components/ui/AccentHeading";
-import BrandSlogan from "@/components/ui/BrandSlogan";
+import BrandLockup from "@/components/ui/BrandLockup";
 import ScrollWords from "@/components/ui/ScrollWords";
-import brandBanner from "@/assets/brand-banner.jpg";
 import { useLocale } from "@/context/LocaleContext";
 import { useSiteData } from "@/context/SiteDataContext";
 import { t } from "@/lib/i18n";
@@ -20,6 +19,7 @@ export default function ValuesTrio() {
 
   const about = t(contact?.about, locale);
   const heading = t(UI.valuesTitle, locale);
+  const companyName = t(contact?.companyName, locale);
   const points = [
     {
       label: t(UI.valuesTagField, locale),
@@ -52,20 +52,6 @@ export default function ValuesTrio() {
       transition={{ duration: 0.5, ease: easeOut }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <motion.div
-          className="mb-12 overflow-hidden rounded-3xl border border-white/8 shadow-[0_24px_60px_rgba(10,8,32,0.45)]"
-          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: easeOut }}
-        >
-          <img
-            src={brandBanner}
-            alt={t(UI.valuesTitle, locale) || t(UI.whoWeAre, locale)}
-            className="h-auto w-full object-cover object-top"
-          />
-        </motion.div>
-
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <motion.div
             className="relative order-2 overflow-hidden rounded-3xl border border-white/8 bg-[#110E33] p-8 shadow-[0_24px_60px_rgba(10,8,32,0.45)] md:p-10 lg:order-1 lg:col-span-5"
@@ -77,9 +63,11 @@ export default function ValuesTrio() {
             <p className="text-xs font-medium tracking-wide text-brand-lime">
               {t(UI.fieldEgypt, locale)}
             </p>
-            <BrandSlogan
-              variant="white"
-              className="mt-5 h-12 w-auto max-w-full object-contain object-right md:h-14"
+            <BrandLockup
+              alt={companyName}
+              className="mt-5 inline-flex flex-col items-start gap-4"
+              logoClassName="h-16 w-auto max-w-[8rem] object-contain md:h-[4.5rem]"
+              sloganClassName="max-w-[16rem] text-xl font-bold leading-snug text-white md:text-2xl"
             />
 
             {points.length ? (

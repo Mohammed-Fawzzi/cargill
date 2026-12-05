@@ -1,5 +1,5 @@
 import React from "react";
-import SiteLogo from "@/components/ui/SiteLogo";
+import BrandLockup from "@/components/ui/BrandLockup";
 import { useLocale } from "@/context/LocaleContext";
 import { t } from "@/lib/i18n";
 import { UI } from "@/data/uiCopy";
@@ -15,12 +15,13 @@ export default function Loading({ label }) {
       aria-live="polite"
       aria-label={text}
     >
-      <div className="loading-logo-pulse flex h-24 w-56 shrink-0 items-center justify-center overflow-hidden px-2 sm:h-28 sm:w-64">
-        <SiteLogo
-          variant="white"
+      <div className="loading-logo-pulse flex shrink-0 items-center justify-center overflow-hidden px-2">
+        <BrandLockup
           alt={text}
           loading="eager"
-          className="h-14 w-auto max-w-full object-contain sm:h-16"
+          className="inline-flex flex-col items-center gap-3 text-center"
+          logoClassName="h-14 w-auto max-w-full object-contain sm:h-16"
+          sloganClassName="text-base font-bold leading-snug text-white sm:text-lg"
         />
       </div>
       <div className="mt-5 flex h-2 items-center gap-1.5" aria-hidden="true">

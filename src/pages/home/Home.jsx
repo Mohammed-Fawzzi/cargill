@@ -24,6 +24,7 @@ import {
 } from "@/lib/homeIntro";
 import { captureVideoFrame } from "@/lib/introMedia";
 import { getDrivePosterUrl } from "@/lib/image";
+import brandBanner from "@/assets/brand-banner.jpg";
 import { HERO_VIDEO_URL } from "@/config/media";
 
 export default function Home() {
@@ -80,9 +81,17 @@ export default function Home() {
     const sectionImage = hero?.data?.imageUrl || "";
     const drivePoster = getDrivePosterUrl(heroVideoUrl);
     if (isMobile) {
-      return sectionImage || slideImage || videoPoster || drivePoster || "";
+      return (
+        brandBanner ||
+        sectionImage ||
+        slideImage ||
+        videoPoster ||
+        drivePoster ||
+        ""
+      );
     }
     return (
+      brandBanner ||
       videoPoster ||
       drivePoster ||
       slideImage ||

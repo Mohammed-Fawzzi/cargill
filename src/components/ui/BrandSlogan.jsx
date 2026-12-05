@@ -1,21 +1,19 @@
 import React from "react";
-import slogan from "@/assets/logo-slogan.png";
-import sloganWhite from "@/assets/logo-slogan-white.png";
+import { useLocale } from "@/context/LocaleContext";
+import { t } from "@/lib/i18n";
+import { UI } from "@/data/uiCopy";
 
 export default function BrandSlogan({
-  className = "h-10 w-auto max-w-full object-contain",
-  alt = "نزرع الثقة لنحصد المستقبل",
-  loading,
-  variant = "white",
+  className = "text-base font-bold leading-snug text-white",
+  as: Tag = "p",
 }) {
-  const src = variant === "white" ? sloganWhite : slogan;
+  const { locale } = useLocale();
+  const text = t(UI.brandSlogan, locale);
+  if (!text) return null;
 
   return (
-    <img
-      src={src}
-      alt={alt}
-      className={className}
-      loading={loading}
-    />
+    <Tag className={`font-cairo ${className}`} dir={locale === "en" ? "ltr" : "rtl"}>
+      {text}
+    </Tag>
   );
 }
