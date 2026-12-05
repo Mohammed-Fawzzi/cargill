@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll } from "framer-motion";
 import AccentHeading from "@/components/ui/AccentHeading";
+import BrandCaMark from "@/components/ui/BrandCaMark";
 import BrandLockup from "@/components/ui/BrandLockup";
 import ScrollWords from "@/components/ui/ScrollWords";
 import { useLocale } from "@/context/LocaleContext";
@@ -60,13 +61,14 @@ export default function ValuesTrio() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.45, ease: easeOut }}
           >
-            <p className="text-xs font-medium tracking-wide text-brand-lime">
+            <BrandCaMark className="pointer-events-none absolute -start-4 -top-6 h-36 w-auto rotate-[-8deg] object-contain opacity-[0.12] md:h-44" />
+            <p className="relative text-xs font-medium tracking-wide text-brand-lime">
               {t(UI.fieldEgypt, locale)}
             </p>
             <BrandLockup
               alt={companyName}
-              className="mt-5 inline-flex flex-col items-start gap-4"
-              logoClassName="h-16 w-auto max-w-[8rem] object-contain md:h-[4.5rem]"
+              className="relative mt-5 inline-flex flex-col items-start gap-4"
+              logoClassName="h-12 w-auto max-w-[11rem] object-contain md:h-14"
               sloganClassName="h-10 w-auto max-w-full object-contain object-right md:h-12"
             />
 

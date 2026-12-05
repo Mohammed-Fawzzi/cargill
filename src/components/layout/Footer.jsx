@@ -161,7 +161,7 @@ export default function Footer() {
             <Link to="/" className="inline-flex">
               <BrandLockup
                 alt={companyName || title}
-                logoClassName="h-12 w-auto max-w-[140px] object-contain"
+                logoClassName="h-10 w-auto max-w-[180px] object-contain"
                 sloganClassName="h-8 w-auto max-w-[240px] object-contain object-right"
               />
             </Link>

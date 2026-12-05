@@ -1,6 +1,7 @@
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import AccentHeading from "@/components/ui/AccentHeading";
+import BrandCaMark from "@/components/ui/BrandCaMark";
 import SplitArrowButton from "@/components/ui/SplitArrowButton";
 import { useLocale } from "@/context/LocaleContext";
 import { useSiteData } from "@/context/SiteDataContext";
@@ -33,6 +34,7 @@ export default function GrowTogetherBanner() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="relative overflow-hidden rounded-3xl border border-white/8 bg-gradient-to-l from-[#110E33] to-[#181347] p-8 md:p-14">
+          <BrandCaMark className="pointer-events-none absolute -end-6 -top-8 h-40 w-auto rotate-[12deg] object-contain opacity-[0.14] md:h-52" />
           <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-8">
               <p className="text-xs font-medium tracking-wide text-brand-lime">

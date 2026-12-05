@@ -491,7 +491,7 @@ export default function Navbar() {
             >
               <SiteLogo
                 alt={companyName}
-                className="h-9 w-auto max-w-[4.5rem] object-contain object-right sm:h-11 sm:max-w-[5.75rem] xl:max-w-[6.5rem]"
+                className="h-8 w-auto max-w-[9.5rem] object-contain object-right sm:h-9 sm:max-w-[11rem] xl:max-w-[12.5rem]"
               />
             </Link>
 
@@ -583,7 +583,7 @@ export default function Navbar() {
           <SiteLogo
             variant="white"
             alt={companyName}
-            className="h-8 w-auto max-w-[4.75rem] object-contain"
+            className="h-7 w-auto max-w-[9rem] object-contain"
           />
         </Link>
         <button

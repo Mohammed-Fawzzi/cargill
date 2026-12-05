@@ -297,7 +297,7 @@ export default function HomepageIntro({ tiles, onComplete }) {
       >
         <SiteLogo
           variant="white"
-          className="h-10 w-auto max-w-[7rem] object-contain sm:h-12 sm:max-w-[8.5rem]"
+          className="h-9 w-auto max-w-[11rem] object-contain sm:h-11 sm:max-w-[13rem]"
         />
       </motion.div>
 

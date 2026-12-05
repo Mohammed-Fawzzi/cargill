@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { TriangleAccent } from "@/components/ui/TriangleMask";
+import BrandCaMark from "@/components/ui/BrandCaMark";
 import { useLocale } from "@/context/LocaleContext";
 import { getProducts } from "@/services/cms/products";
 import { CROP_MARQUEE_FALLBACK } from "@/constants/cinematic";
@@ -67,7 +67,7 @@ export default function CropsMarquee() {
               >
                 {crop}
               </span>
-              <TriangleAccent className="h-3 w-3.5 shrink-0 text-brand-lime opacity-80" />
+              <BrandCaMark className="h-4 w-auto shrink-0 object-contain opacity-70" />
             </button>
           );
         })}
