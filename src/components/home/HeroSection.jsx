@@ -103,7 +103,7 @@ export default function HeroSection({
   });
 
   const slides = useMemo(() => section?.data?.slides || [], [section?.data?.slides]);
-  const cmsImages = useMemo(() => {
+  const images = useMemo(() => {
     const fromSlides = slides
       .map((item) =>
         typeof item?.imageUrl === "string" ? item.imageUrl.trim() : "",
@@ -113,15 +113,10 @@ export default function HeroSection({
       typeof section?.data?.imageUrl === "string"
         ? section.data.imageUrl.trim()
         : "";
-    const list = [...fromSlides, sectionImage].filter(Boolean);
+    const list = [...fromSlides, sectionImage, brandBanner].filter(Boolean);
     return list.filter((src, index) => list.indexOf(src) === index);
   }, [slides, section?.data?.imageUrl]);
-  const images = useMemo(
-    () => (cmsImages.length ? cmsImages : [brandBanner]),
-    [cmsImages],
-  );
   const videoItems = useMemo(() => {
-    if (cmsImages.length) return [];
     const fromSlides = slides
       .map((item, index) => {
         const videoUrl =
@@ -150,7 +145,7 @@ export default function HeroSection({
       return [{ videoUrl: HERO_VIDEO_URL, imageUrl: "", index: -1 }];
     }
     return [];
-  }, [slides, section?.data?.videoUrl, section?.data?.imageUrl, cmsImages.length]);
+  }, [slides, section?.data?.videoUrl, section?.data?.imageUrl]);
   const videoUrls = useMemo(
     () => videoItems.map((item) => item.videoUrl),
     [videoItems],
@@ -199,14 +194,15 @@ export default function HeroSection({
   }, [videoUrls]);
 
   useEffect(() => {
-    if (!entered || reducedMotion || wantVideo || images.length < 2) {
+    if (!entered || reducedMotion || images.length < 2) {
       return undefined;
     }
+    if (wantVideo && media.visible) return undefined;
     const timer = window.setInterval(() => {
       setSlide((current) => (current + 1) % images.length);
     }, IMAGE_HOLD_MS);
     return () => window.clearInterval(timer);
-  }, [images.length, reducedMotion, entered, wantVideo]);
+  }, [images.length, reducedMotion, entered, wantVideo, media.visible]);
 
   useEffect(() => {
     if (!entered) {
@@ -233,59 +229,43 @@ export default function HeroSection({
           data-home-hero-media
           className="absolute inset-0 overflow-hidden"
         >
-          {videoUrls.length ? (
-            <motion.div
-              className="absolute inset-0 overflow-hidden"
-              initial={false}
-              animate={{ opacity: media.visible ? 0 : 1 }}
-              transition={{ duration: 0.5, ease: SPROUT }}
-            >
-              <HeroPoster
-                src={poster || slideSrc}
-                animate={false}
-                entered={entered}
-                reducedMotion={reducedMotion}
-              />
-            </motion.div>
-          ) : (
-            <AnimatePresence mode="sync" initial={false}>
-              {useSlideshow ? (
-                <motion.div
-                  key={slideSrc || "hero"}
-                  className="absolute inset-0 overflow-hidden"
-                  initial={showMotion ? { opacity: 0 } : false}
-                  animate={{ opacity: 1 }}
-                  exit={showMotion ? { opacity: 0 } : undefined}
-                  transition={{
-                    duration: showMotion ? 0.9 : 0,
-                    ease: easeOut,
-                  }}
-                >
-                  <HeroPoster
-                    src={slideSrc}
-                    animate
-                    entered={entered}
-                    reducedMotion={reducedMotion}
-                  />
-                </motion.div>
-              ) : poster ? (
-                <div className="absolute inset-0 overflow-hidden">
-                  <HeroPoster
-                    src={poster}
-                    animate
-                    entered={entered}
-                    reducedMotion={reducedMotion}
-                  />
-                </div>
-              ) : (
-                <div className="absolute inset-0 bg-[#0A0820]" />
-              )}
-            </AnimatePresence>
-          )}
+          <AnimatePresence mode="sync" initial={false}>
+            {useSlideshow || videoUrls.length ? (
+              <motion.div
+                key={slideSrc || "hero"}
+                className="absolute inset-0 overflow-hidden"
+                initial={showMotion && !videoUrls.length ? { opacity: 0 } : false}
+                animate={{ opacity: media.visible ? 0 : 1 }}
+                exit={showMotion && !videoUrls.length ? { opacity: 0 } : undefined}
+                transition={{
+                  duration: showMotion ? 0.5 : 0,
+                  ease: easeOut,
+                }}
+              >
+                <HeroPoster
+                  src={slideSrc || poster}
+                  animate={!media.visible}
+                  entered={entered}
+                  reducedMotion={reducedMotion}
+                />
+              </motion.div>
+            ) : poster ? (
+              <div className="absolute inset-0 overflow-hidden">
+                <HeroPoster
+                  src={poster}
+                  animate
+                  entered={entered}
+                  reducedMotion={reducedMotion}
+                />
+              </div>
+            ) : (
+              <div className="absolute inset-0 bg-[#0A0820]" />
+            )}
+          </AnimatePresence>
           <HeroMedia
             videoUrls={videoUrls}
-            posterUrl={poster}
-            ready={Boolean(videoUrls.length)}
+            posterUrl={slideSrc || poster}
+            ready={Boolean(videoUrls.length && entered)}
             playWhen={entered}
             slot="home"
             onStateChange={setMedia}
