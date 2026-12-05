@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import Seo from "@/components/seo/Seo";
 import Loading from "@/components/loading/Loading";
 import PageHero from "@/components/ui/PageHero";
-import LogoTriangle from "@/components/ui/LogoTriangle";
 import GrowTogetherBanner from "@/components/shared/GrowTogetherBanner";
 import { EmptyState, ErrorState } from "@/components/ui/StatusMessage";
 import { useHomepageSection } from "@/hooks/useHomepageSection";
@@ -208,7 +207,6 @@ export default function Contact() {
                 >
                   {submitted ? (
                     <div className="flex min-h-[280px] flex-col items-center justify-center gap-6 text-center">
-                      <LogoTriangle className="h-14 w-16" />
                       <p className="max-w-xs text-lg font-extrabold leading-8">
                         {t(UI.formSuccessTitle, locale)}
                       </p>

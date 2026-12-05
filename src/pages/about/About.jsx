@@ -1,11 +1,10 @@
-import React, { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import Seo from "@/components/seo/Seo";
 import Loading from "@/components/loading/Loading";
 import SafeImage from "@/components/ui/SafeImage";
-import LogoTriangle from "@/components/ui/LogoTriangle";
 import PageHero from "@/components/ui/PageHero";
 import GrowTogetherBanner from "@/components/shared/GrowTogetherBanner";
 import useMotionPrefs from "@/hooks/useMotionPrefs";
@@ -18,9 +17,6 @@ import { t } from "@/lib/i18n";
 import { UI } from "@/data/uiCopy";
 import { easeOut } from "@/lib/motion";
 import { warnMissingMedia } from "@/lib/image";
-import { lazyWithRetry } from "@/lib/lazyWithRetry";
-
-const BrandTriangle3D = lazyWithRetry(() => import("@/components/ui/BrandTriangle3D"));
 
 function ExperienceCard({ locale, reducedMotion, productCount = 0 }) {
   const cardRef = useRef(null);
@@ -50,26 +46,9 @@ function ExperienceCard({ locale, reducedMotion, productCount = 0 }) {
   return (
     <div
       ref={cardRef}
-      className="relative mx-auto flex aspect-square w-full max-w-md flex-col justify-between overflow-hidden bg-[#1F1D35] p-7 shadow-[0_24px_60px_rgba(10,8,32,0.45)]"
+      className="relative mx-auto flex w-full max-w-md flex-col justify-end overflow-hidden bg-[#1F1D35] p-7 shadow-[0_24px_60px_rgba(10,8,32,0.45)]"
     >
-      <div className="relative z-10 flex flex-1 items-center justify-center py-4">
-        {reducedMotion ? (
-          <LogoTriangle className="w-[200px] drop-shadow-lg" />
-        ) : (
-          <Suspense
-            fallback={<LogoTriangle className="w-[200px] drop-shadow-lg" />}
-          >
-            <BrandTriangle3D
-              className="h-[70%] w-[75%] max-w-[220px]"
-              softLight
-              spin={0.16}
-              followMouse
-            />
-          </Suspense>
-        )}
-      </div>
-
-      <div className="relative z-10 flex items-end justify-between gap-4 pt-4">
+      <div className="relative z-10 flex items-end justify-between gap-4">
         <p
           className="font-display text-[64px] font-bold leading-none text-brand-lime"
           dir="ltr"

@@ -1,7 +1,6 @@
-import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion, useScroll } from "framer-motion";
-import LogoTriangle from "@/components/ui/LogoTriangle";
 import AccentHeading from "@/components/ui/AccentHeading";
 import ScrollWords from "@/components/ui/ScrollWords";
 import { useLocale } from "@/context/LocaleContext";
@@ -13,10 +12,6 @@ import { UI } from "@/data/uiCopy";
 import { easeOut } from "@/lib/motion";
 import useCountUp from "@/hooks/useCountUp";
 import useMotionPrefs from "@/hooks/useMotionPrefs";
-
-import { lazyWithRetry } from "@/lib/lazyWithRetry";
-
-const BrandTriangle3D = lazyWithRetry(() => import("@/components/ui/BrandTriangle3D"));
 
 function StatValue({ target, reducedMotion }) {
   const ref = useRef(null);
@@ -49,8 +44,6 @@ export default function ValuesTrio() {
   const { contact } = useSiteData();
   const { reducedMotion } = useMotionPrefs();
   const paragraphRef = useRef(null);
-  const cardRef = useRef(null);
-  const [active, setActive] = useState(false);
 
   const about = t(contact?.about, locale);
   const heading = t(UI.valuesTitle, locale);
@@ -101,22 +94,6 @@ export default function ValuesTrio() {
     offset: ["start 0.85", "end 0.35"],
   });
 
-  useEffect(() => {
-    const node = cardRef.current;
-    if (!node) return undefined;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setActive(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.35 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
   if (!about && !heading) return null;
 
   return (
@@ -130,36 +107,7 @@ export default function ValuesTrio() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          <div
-            ref={cardRef}
-            className="relative order-2 overflow-hidden rounded-3xl border border-white/8 bg-[#110E33] p-8 shadow-[0_24px_60px_rgba(10,8,32,0.45)] lg:order-1 lg:col-span-5"
-          >
-            <div
-              className="pointer-events-none absolute -start-12 -bottom-12 h-64 w-64 opacity-10"
-              aria-hidden="true"
-            >
-              <LogoTriangle className="h-full w-full" />
-            </div>
-
-            <div className="relative mb-8 h-20 w-20">
-              {reducedMotion ? (
-                <LogoTriangle className="h-full w-full drop-shadow-lg" />
-              ) : (
-                <Suspense
-                  fallback={
-                    <LogoTriangle className="h-full w-full drop-shadow-lg" />
-                  }
-                >
-                  <BrandTriangle3D
-                    className="h-full w-full"
-                    softLight
-                    spin={0.18}
-                    followMouse
-                  />
-                </Suspense>
-              )}
-            </div>
-
+          <div className="relative order-2 overflow-hidden rounded-3xl border border-white/8 bg-[#110E33] p-8 shadow-[0_24px_60px_rgba(10,8,32,0.45)] lg:order-1 lg:col-span-5">
             {lead ? (
               <div className="relative space-y-5">
                 <div className="space-y-2">
