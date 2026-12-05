@@ -5,6 +5,7 @@ import {
   resolvePlayableVideoUrl,
   shouldPlayHeroVideo,
 } from "@/lib/image";
+import { MEDIA_IMAGE_HOLD_MS } from "@/lib/mediaPlaylist";
 
 export default function SafeMedia({
   src,
@@ -20,6 +21,7 @@ export default function SafeMedia({
   const videoRef = useRef(null);
   const [failed, setFailed] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [phase, setPhase] = useState("image");
   const videoSrc = useMemo(
     () => resolvePlayableVideoUrl(videoUrl),
     [videoUrl],
@@ -34,16 +36,27 @@ export default function SafeMedia({
         : "",
     [src, width],
   );
-  const want = Boolean(videoSrc && !failed && shouldPlayHeroVideo());
+  const canPlayVideo = Boolean(videoSrc && !failed && shouldPlayHeroVideo());
+  const hasBoth = Boolean(src && canPlayVideo);
+  const showVideo = canPlayVideo && (!hasBoth || phase === "video");
+  const showImage = Boolean(src) && (!showVideo || !visible);
 
   useEffect(() => {
     setFailed(false);
     setVisible(false);
-  }, [videoSrc]);
+    setPhase(src ? "image" : "video");
+  }, [videoSrc, src]);
+
+  useEffect(() => {
+    if (!hasBoth) return undefined;
+    if (phase !== "image") return undefined;
+    const timer = window.setTimeout(() => setPhase("video"), MEDIA_IMAGE_HOLD_MS);
+    return () => window.clearTimeout(timer);
+  }, [hasBoth, phase, src, videoSrc]);
 
   useEffect(() => {
     const node = videoRef.current;
-    if (!node || !want) return undefined;
+    if (!node || !showVideo) return undefined;
 
     const onReady = () => {
       const run = node.play();
@@ -56,10 +69,20 @@ export default function SafeMedia({
       setVisible(true);
     };
     const onError = () => setFailed(true);
+    const onEnded = () => {
+      if (!hasBoth) return;
+      setVisible(false);
+      setPhase("image");
+      try {
+        node.pause();
+        node.currentTime = 0;
+      } catch {}
+    };
 
     node.addEventListener("canplay", onReady);
     node.addEventListener("loadeddata", onReady);
     node.addEventListener("error", onError);
+    node.addEventListener("ended", onEnded);
 
     try {
       node.load();
@@ -72,15 +95,16 @@ export default function SafeMedia({
       node.removeEventListener("canplay", onReady);
       node.removeEventListener("loadeddata", onReady);
       node.removeEventListener("error", onError);
+      node.removeEventListener("ended", onEnded);
       try {
         node.pause();
       } catch {}
     };
-  }, [want, videoSrc]);
+  }, [showVideo, videoSrc, hasBoth]);
 
-  if (!src && !want) return null;
+  if (!src && !canPlayVideo) return null;
 
-  if (!want) {
+  if (!canPlayVideo) {
     return (
       <SafeImage
         src={src}
@@ -96,7 +120,7 @@ export default function SafeMedia({
 
   return (
     <>
-      {src ? (
+      {showImage ? (
         <SafeImage
           src={src}
           alt={alt}
@@ -107,24 +131,26 @@ export default function SafeMedia({
           {...props}
         />
       ) : null}
-      <video
-        ref={videoRef}
-        className={className}
-        style={{
-          opacity: visible ? 1 : 0,
-          ...(src
-            ? { position: "absolute", inset: 0, height: "100%", width: "100%" }
-            : null),
-        }}
-        src={videoSrc}
-        muted
-        playsInline
-        autoPlay
-        loop={loop}
-        preload="metadata"
-        poster={poster || undefined}
-        aria-hidden="true"
-      />
+      {showVideo ? (
+        <video
+          ref={videoRef}
+          className={className}
+          style={{
+            opacity: visible ? 1 : 0,
+            ...(src
+              ? { position: "absolute", inset: 0, height: "100%", width: "100%" }
+              : null),
+          }}
+          src={videoSrc}
+          muted
+          playsInline
+          autoPlay
+          loop={hasBoth ? false : loop}
+          preload="metadata"
+          poster={poster || undefined}
+          aria-hidden="true"
+        />
+      ) : null}
     </>
   );
 }

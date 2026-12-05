@@ -12,6 +12,7 @@ import { INTRO_COPY_DELAY_MS } from "@/lib/introMedia";
 import { useLenis } from "@/components/layout/LenisProvider";
 import InnerPageIntro from "@/components/ui/InnerPageIntro";
 import HeroMedia from "@/components/ui/HeroMedia";
+import useMediaPlaylist from "@/hooks/useMediaPlaylist";
 
 const EASE = [0.76, 0, 0.24, 1];
 
@@ -102,11 +103,23 @@ export default function PageHero({
   const mediaRef = useRef(null);
   const baseScale = useRef(1);
   const reduced = useMemo(() => reducedNow(), []);
-  const hasImage = Boolean(typeof imageUrl === "string" && imageUrl.trim());
-  const hasVideo = Boolean(
-    (typeof videoUrl === "string" && videoUrl.trim()) ||
-      (Array.isArray(videoUrls) && videoUrls.some(Boolean)),
-  );
+  const playlistImages = useMemo(() => {
+    const list = [imageUrl, ...(Array.isArray(sideImages) ? sideImages : [])]
+      .map((item) => String(item || "").trim())
+      .filter(Boolean);
+    return list.filter((src, index) => list.indexOf(src) === index);
+  }, [imageUrl, sideImages]);
+  const playlistVideos = useMemo(() => {
+    const list = [
+      ...(Array.isArray(videoUrls) ? videoUrls : []),
+      videoUrl,
+    ]
+      .map((item) => String(item || "").trim())
+      .filter(Boolean);
+    return list.filter((src, index) => list.indexOf(src) === index);
+  }, [videoUrl, videoUrls]);
+  const hasImage = playlistImages.length > 0;
+  const hasVideo = playlistVideos.length > 0;
   const [showIntro, setShowIntro] = useState(
     () => hasImage && shouldPlayPageIntro(navType, reduced),
   );
@@ -121,24 +134,32 @@ export default function PageHero({
     () => !(hasImage && shouldPlayPageIntro(navType, reduced)) && !reduced,
   );
   const [activeAnchor, setActiveAnchor] = useState(anchors[0]?.id || "");
-  const [media, setMedia] = useState({
-    want: false,
-    visible: false,
-    failed: false,
-    finished: false,
+  const {
+    index: playlistIndex,
+    slideSrc,
+    videoUrls: activeVideoUrls,
+    videoVisible,
+    media,
+    setMedia,
+    advance,
+  } = useMediaPlaylist({
+    images: playlistImages,
+    videos: playlistVideos,
+    active: revealed && !showIntro,
+    reducedMotion: reduced,
   });
-  const videoActive = Boolean(media.want || media.visible);
+  const videoActive = Boolean(media.want || media.visible || videoVisible);
   const showCopy = revealed && !showIntro && copyOn;
   const mediaReady = Boolean(
     (hasImage && loaded) ||
-      (hasVideo && (media.visible || media.want)) ||
+      (hasVideo && (media.visible || media.want || videoVisible)) ||
       (!hasImage && !hasVideo),
   );
 
-  const src = hasImage
-    ? normalizeImageUrl(imageUrl, { width: 1600, quality: 78 })
+  const src = slideSrc
+    ? normalizeImageUrl(slideSrc, { width: 1600, quality: 78 })
     : "";
-  const srcSet = hasImage ? buildImageSrcSet(imageUrl, { quality: 78 }) : "";
+  const srcSet = slideSrc ? buildImageSrcSet(slideSrc, { quality: 78 }) : "";
   const wordCount = String(title || "")
     .trim()
     .split(/\s+/)
@@ -147,8 +168,12 @@ export default function PageHero({
   const actionDelay = descDelay + (description ? 0.16 : 0.06);
 
   useEffect(() => {
-    warnMissingMedia("page-hero", imageUrl || videoUrl);
-  }, [imageUrl, videoUrl]);
+    warnMissingMedia("page-hero", imageUrl || videoUrl || slideSrc);
+  }, [imageUrl, videoUrl, slideSrc]);
+
+  useEffect(() => {
+    setLoaded(false);
+  }, [slideSrc, playlistIndex]);
 
   const applyMedia = () => {
     const hero = rootRef.current;
@@ -277,7 +302,7 @@ export default function PageHero({
   };
 
   const shadeClass = `page-hero__shade${revealed ? " is-on" : ""}${instant ? " is-instant" : ""}${reduced && !instant ? " is-fade" : ""}`;
-  const photoVisible = hasImage && revealed && loaded && !media.visible;
+  const photoVisible = Boolean(src) && revealed && loaded && !videoVisible;
 
   return (
     <>
@@ -289,6 +314,7 @@ export default function PageHero({
           <div className="page-hero__media" data-page-hero-media>
             {src ? (
               <img
+                key={`page-hero-photo-${playlistIndex}-${src}`}
                 ref={mediaRef}
                 data-page-hero-photo
                 src={src}
@@ -299,17 +325,21 @@ export default function PageHero({
                 fetchPriority="high"
                 className={`page-hero__photo${(reduced && !instant) || (revealed && !loaded) ? " is-fade" : ""}`}
                 style={{ opacity: photoVisible ? 1 : 0 }}
+                onLoad={() => setLoaded(true)}
                 draggable={false}
               />
             ) : null}
             <HeroMedia
-              videoUrl={videoUrl}
-              videoUrls={videoUrls}
-              posterUrl={imageUrl}
-              ready={hasVideo}
+              key={`page-hero-video-${playlistIndex}-${activeVideoUrls[0] || "none"}`}
+              videoUrls={activeVideoUrls}
+              posterUrl={slideSrc || imageUrl}
+              ready={Boolean(activeVideoUrls.length && revealed && !showIntro)}
+              playWhen={revealed && !showIntro}
+              loop={false}
               slot="page-hero"
               videoClassName="page-hero__photo absolute inset-0 h-full w-full object-cover object-center transition-opacity ease-out"
               onStateChange={setMedia}
+              onPlaylistEnd={advance}
             />
             <div
               className="page-hero__panel"

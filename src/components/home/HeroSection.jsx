@@ -13,12 +13,11 @@ import { toWhatsAppHref } from "@/lib/phone";
 import { t } from "@/lib/i18n";
 import { UI } from "@/data/uiCopy";
 import { easeOut } from "@/lib/motion";
-import { getDrivePosterUrl, warnMissingMedia } from "@/lib/image";
+import { warnMissingMedia } from "@/lib/image";
+import useMediaPlaylist from "@/hooks/useMediaPlaylist";
 import useMotionPrefs from "@/hooks/useMotionPrefs";
 
 const SPROUT = [0.22, 1, 0.36, 1];
-const INTRO_EASE = [0.76, 0, 0.24, 1];
-const IMAGE_HOLD_MS = 5200;
 
 function HeadlineReveal({ text, reducedMotion, active }) {
   const lines = useMemo(() => {
@@ -89,97 +88,69 @@ export default function HeroSection({
   const { locale } = useLocale();
   const { contact } = useSiteData();
   const { reducedMotion } = useMotionPrefs();
-  const [playlistIndex, setPlaylistIndex] = useState(0);
   const [ready, setReady] = useState(false);
   const [entered, setEntered] = useState(Boolean(entranceReady));
-  const [media, setMedia] = useState({
-    want: false,
-    visible: false,
-    failed: false,
-    finished: false,
-    index: 0,
-    src: "",
-    raw: "",
-  });
 
   const slides = useMemo(() => section?.data?.slides || [], [section?.data?.slides]);
-  const playlist = useMemo(() => {
-    const items = [];
-    const seen = new Set();
-    const push = (type, src, poster = "") => {
-      const value = String(src || "").trim();
-      if (!value) return;
-      const key = `${type}:${value}`;
-      if (seen.has(key)) return;
-      seen.add(key);
-      items.push({ type, src: value, poster: String(poster || "").trim() });
-    };
-
+  const playlistImages = useMemo(() => {
+    const list = [];
     slides.forEach((item) => {
-      const imageUrl =
+      const value =
         typeof item?.imageUrl === "string" ? item.imageUrl.trim() : "";
-      const videoUrl =
-        typeof item?.videoUrl === "string" ? item.videoUrl.trim() : "";
-      if (imageUrl) push("image", imageUrl);
-      if (videoUrl) push("video", videoUrl, imageUrl);
+      if (value) list.push(value);
     });
-
     const sectionImage =
       typeof section?.data?.imageUrl === "string"
         ? section.data.imageUrl.trim()
         : "";
+    if (sectionImage) list.push(sectionImage);
+    return list.filter((src, index) => list.indexOf(src) === index);
+  }, [slides, section?.data?.imageUrl]);
+  const playlistVideos = useMemo(() => {
+    const list = [];
+    slides.forEach((item) => {
+      const value =
+        typeof item?.videoUrl === "string" ? item.videoUrl.trim() : "";
+      if (value) list.push(value);
+    });
     const sectionVideo =
       typeof section?.data?.videoUrl === "string"
         ? section.data.videoUrl.trim()
         : "";
-    if (sectionImage) push("image", sectionImage);
-    if (sectionVideo) push("video", sectionVideo, sectionImage);
-    if (HERO_VIDEO_URL) push("video", HERO_VIDEO_URL, sectionImage || videoPosterUrl);
-    if (!items.some((item) => item.type === "image")) {
-      push("image", brandBanner);
-    }
+    if (sectionVideo) list.push(sectionVideo);
+    if (HERO_VIDEO_URL) list.push(HERO_VIDEO_URL);
+    return list.filter((src, index) => list.indexOf(src) === index);
+  }, [slides, section?.data?.videoUrl]);
 
-    return items;
-  }, [slides, section?.data?.imageUrl, section?.data?.videoUrl, videoPosterUrl]);
+  const {
+    playlist,
+    index: playlistIndex,
+    isVideoSlide,
+    isImageSlide,
+    slideSrc: playlistSlideSrc,
+    videoUrls,
+    videoVisible,
+    setMedia,
+    advance: advancePlaylist,
+  } = useMediaPlaylist({
+    images: playlistImages,
+    videos: playlistVideos,
+    fallbackImage: brandBanner,
+    active: entered,
+    reducedMotion,
+  });
 
-  const current = playlist[playlistIndex] || playlist[0] || null;
-  const isVideoSlide = current?.type === "video";
-  const isImageSlide = current?.type === "image";
-  const slideSrc =
-    (isImageSlide ? current?.src : current?.poster) ||
-    videoPosterUrl ||
-    brandBanner;
-  const videoUrls = isVideoSlide && current?.src ? [current.src] : [];
+  const slideSrc = playlistSlideSrc || videoPosterUrl || brandBanner;
   const poster = slideSrc;
   const headlineSlide = slides.find((item) => t(item?.title, locale)) || slides[0];
   const title = t(headlineSlide?.title, locale);
   const body = t(headlineSlide?.body, locale);
   const phone = contact?.phones?.[0] || "";
   const waHref = toWhatsAppHref(phone, t(UI.askAgronomistMessage, locale));
-  const videoVisible = Boolean(isVideoSlide && media.visible);
-
-  const advancePlaylist = () => {
-    if (playlist.length < 2) return;
-    setPlaylistIndex((value) => (value + 1) % playlist.length);
-    setMedia({
-      want: false,
-      visible: false,
-      failed: false,
-      finished: false,
-      index: 0,
-      src: "",
-      raw: "",
-    });
-  };
 
   useEffect(() => {
     if (entranceReady) setEntered(true);
   }, [entranceReady]);
-
-  const playlistKey = playlist.map((item) => `${item.type}:${item.src}`).join("|");
-  useEffect(() => {
-    setPlaylistIndex(0);
-  }, [playlistKey]);
 
   useEffect(() => {
     warnMissingMedia("homepage/hero.images", slideSrc || section?.data?.imageUrl);
@@ -200,19 +171,6 @@ export default function HeroSection({
       link.remove();
     };
   }, [videoUrls]);
-
-  useEffect(() => {
-    if (!entered || reducedMotion) return undefined;
-    if (!isImageSlide || playlist.length < 2) return undefined;
-    const timer = window.setTimeout(advancePlaylist, IMAGE_HOLD_MS);
-    return () => window.clearTimeout(timer);
-  }, [entered, reducedMotion, isImageSlide, playlistIndex, playlist.length]);
-
-  useEffect(() => {
-    if (!isVideoSlide || !media.failed) return undefined;
-    const timer = window.setTimeout(advancePlaylist, 400);
-    return () => window.clearTimeout(timer);
-  }, [isVideoSlide, media.failed, playlistIndex]);
 
   useEffect(() => {
     if (!entered) {
