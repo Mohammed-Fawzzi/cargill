@@ -22,7 +22,7 @@ export default function Loading({ label }) {
           className="inline-flex flex-col items-center gap-4 text-center"
           logoClassName="h-12 w-auto max-w-[14rem] object-contain sm:h-14"
           caClassName="h-28 w-auto object-contain opacity-35 sm:h-32"
-          sloganClassName="text-2xl font-extrabold leading-none tracking-tight text-white sm:text-3xl"
+          sloganClassName="max-w-[18rem] text-sm font-semibold leading-snug text-white sm:text-base"
         />
       </div>
       <div className="mt-5 flex h-2 items-center gap-1.5" aria-hidden="true">
