@@ -61,15 +61,15 @@ export default function ValuesTrio() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.45, ease: easeOut }}
           >
-            <BrandCaMark className="pointer-events-none absolute -start-4 -top-6 h-36 w-auto rotate-[-8deg] object-contain opacity-[0.12] md:h-44" />
+            <BrandCaMark className="pointer-events-none absolute end-4 top-4 h-10 w-auto object-contain opacity-20 md:h-11" />
             <p className="relative text-xs font-medium tracking-wide text-brand-lime">
               {t(UI.fieldEgypt, locale)}
             </p>
             <BrandLockup
               alt={companyName}
-              className="relative mt-5 inline-flex flex-col items-start gap-4"
-              logoClassName="h-12 w-auto max-w-[11rem] object-contain md:h-14"
-              sloganClassName="h-10 w-auto max-w-full object-contain object-right md:h-12"
+              className="relative mt-4 inline-flex flex-col items-start gap-2.5"
+              logoClassName="h-8 w-auto max-w-[8.5rem] object-contain md:h-9"
+              sloganClassName="h-7 w-auto max-w-[14rem] object-contain object-right md:h-8"
             />
 
             {points.length ? (
