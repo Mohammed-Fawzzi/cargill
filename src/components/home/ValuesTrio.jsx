@@ -4,6 +4,7 @@ import { motion, useScroll } from "framer-motion";
 import AccentHeading from "@/components/ui/AccentHeading";
 import BrandSlogan from "@/components/ui/BrandSlogan";
 import ScrollWords from "@/components/ui/ScrollWords";
+import brandBanner from "@/assets/brand-banner.jpg";
 import { useLocale } from "@/context/LocaleContext";
 import { useSiteData } from "@/context/SiteDataContext";
 import { t } from "@/lib/i18n";
@@ -51,6 +52,20 @@ export default function ValuesTrio() {
       transition={{ duration: 0.5, ease: easeOut }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <motion.div
+          className="mb-12 overflow-hidden rounded-3xl border border-white/8 shadow-[0_24px_60px_rgba(10,8,32,0.45)]"
+          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: easeOut }}
+        >
+          <img
+            src={brandBanner}
+            alt={t(UI.valuesTitle, locale) || t(UI.whoWeAre, locale)}
+            className="h-auto w-full object-cover object-top"
+          />
+        </motion.div>
+
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <motion.div
             className="relative order-2 overflow-hidden rounded-3xl border border-white/8 bg-[#110E33] p-8 shadow-[0_24px_60px_rgba(10,8,32,0.45)] md:p-10 lg:order-1 lg:col-span-5"

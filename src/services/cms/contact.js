@@ -1,4 +1,5 @@
 import { doc, getDoc } from "firebase/firestore";
+import brandBanner from "@/assets/brand-banner.jpg";
 import { db } from "@/lib/firebase";
 import {
   asString,
@@ -42,12 +43,12 @@ export function emptyCompanyContact() {
     companyName: emptyLocalized(),
     aboutHeading: emptyLocalized(),
     about: emptyLocalized(),
-    aboutImageUrl: "",
+    aboutImageUrl: brandBanner,
     aboutVideoUrl: "",
     vision: emptyLocalized(),
     mission: emptyLocalized(),
     logoUrl: "",
-    bannerUrl: "",
+    bannerUrl: brandBanner,
     videoUrl: "",
     heading: emptyLocalized(),
     subtitle: emptyLocalized(),
@@ -81,12 +82,12 @@ export async function getCompanyContact() {
     },
     aboutHeading: readLocalized(data, "aboutHeading"),
     about: readLocalized(data, "about"),
-    aboutImageUrl: asString(data.aboutImageUrl),
+    aboutImageUrl: asString(data.aboutImageUrl) || brandBanner,
     aboutVideoUrl: asString(data.aboutVideoUrl || data.videoUrl || data.heroVideoUrl),
     vision: readLocalized(data, "vision"),
     mission: readLocalized(data, "mission"),
     logoUrl: asString(data.logoUrl),
-    bannerUrl: asString(data.bannerUrl),
+    bannerUrl: asString(data.bannerUrl) || brandBanner,
     videoUrl: asString(data.videoUrl || data.aboutVideoUrl || data.heroVideoUrl),
     heading: readLocalized(data, "heading"),
     subtitle: readLocalized(data, "subtitle"),
