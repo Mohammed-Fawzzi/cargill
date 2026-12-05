@@ -111,7 +111,8 @@ export default function Footer() {
   const footerInView = useInView(rootRef, { once: true, amount: 0.18 });
   const active = reducedMotion || footerInView;
   const { contact, footer } = useSiteData();
-  const companyName = t(contact?.companyName, locale);
+  const companyName =
+    t(contact?.companyName, locale) || t(UI.brandLabel, locale);
   const description = t(footer?.body, locale) || t(contact?.about, locale);
   const title = t(footer?.title, locale);
   const address = t(contact?.address, locale);

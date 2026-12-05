@@ -75,7 +75,10 @@ export async function getCompanyContact() {
   const address = readLocalized(data, "address");
 
   return {
-    companyName: readLocalized(data, "companyName"),
+    companyName: {
+      ar: "كارجيل للكيماويات",
+      en: "Cargill for chemicals",
+    },
     aboutHeading: readLocalized(data, "aboutHeading"),
     about: readLocalized(data, "about"),
     aboutImageUrl: asString(data.aboutImageUrl),

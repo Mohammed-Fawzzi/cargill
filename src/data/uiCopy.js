@@ -371,8 +371,8 @@ export const UI = {
   exploreProducts: { ar: "استكشف المنتجات", en: "Explore products" },
   browseProducts: { ar: "تصفح المنتجات", en: "Browse products" },
   brandLabel: {
-    ar: "كارجيل للحلول الزراعية",
-    en: "Cargill for Agricultural Solutions",
+    ar: "كارجيل للكيماويات",
+    en: "Cargill for chemicals",
   },
   cropQuestion: {
     ar: "هل لديك سؤال عن محصولك؟",
