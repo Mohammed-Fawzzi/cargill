@@ -19,10 +19,19 @@ export default function ValuesTrio() {
   const about = t(contact?.about, locale);
   const heading = t(UI.valuesTitle, locale);
   const points = [
-    t(UI.commitField, locale),
-    t(UI.commitSupport, locale),
-    t(UI.commitQuality, locale),
-  ].filter(Boolean);
+    {
+      label: t(UI.valuesTagField, locale),
+      body: t(UI.commitField, locale),
+    },
+    {
+      label: t(UI.valuesTagMission, locale),
+      body: t(UI.commitSupport, locale),
+    },
+    {
+      label: t(UI.valuesTagVision, locale),
+      body: t(UI.commitQuality, locale),
+    },
+  ].filter((item) => item.label && item.body);
 
   const { scrollYProgress } = useScroll({
     target: paragraphRef,
@@ -50,29 +59,22 @@ export default function ValuesTrio() {
             transition={{ duration: 0.45, ease: easeOut }}
           >
             <p className="text-xs font-medium tracking-wide text-brand-lime">
-              {t(UI.valuesTagField, locale)}
+              {t(UI.fieldEgypt, locale)}
             </p>
-            <p
-              className="mt-5 font-display text-6xl font-bold tracking-tight text-brand-lime md:text-7xl"
-              dir="ltr"
-            >
-              {t(UI.experienceYears, locale)}
-            </p>
-            <p className="mt-3 font-display text-xl font-bold text-white">
-              {t(UI.experienceBody, locale)}
-            </p>
+            <h3 className="mt-4 font-display text-2xl font-bold leading-snug text-white md:text-3xl">
+              {t(UI.productsIntro, locale)}
+            </h3>
 
             {points.length ? (
-              <ul className="mt-8 space-y-4 border-t border-white/10 pt-6">
+              <ul className="mt-8 space-y-5 border-t border-white/10 pt-6">
                 {points.map((point) => (
-                  <li key={point} className="flex items-start gap-3">
-                    <span
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-lime"
-                      aria-hidden="true"
-                    />
-                    <span className="text-sm leading-relaxed text-white/70">
-                      {point}
-                    </span>
+                  <li key={point.label} className="space-y-1.5">
+                    <p className="text-sm font-semibold text-brand-lime">
+                      {point.label}
+                    </p>
+                    <p className="text-sm leading-relaxed text-white/70">
+                      {point.body}
+                    </p>
                   </li>
                 ))}
               </ul>
