@@ -80,25 +80,15 @@ export default function Home() {
     const slideImage = heroSlides[0] || "";
     const sectionImage = hero?.data?.imageUrl || "";
     const drivePoster = getDrivePosterUrl(heroVideoUrl);
-    if (isMobile) {
-      return (
-        brandBanner ||
-        sectionImage ||
-        slideImage ||
-        videoPoster ||
-        drivePoster ||
-        ""
-      );
-    }
     return (
+      slideImage ||
+      sectionImage ||
       brandBanner ||
       videoPoster ||
       drivePoster ||
-      slideImage ||
-      sectionImage ||
       ""
     );
-  }, [hero, heroSlides, isMobile, heroVideoUrl, videoPoster]);
+  }, [hero, heroSlides, heroVideoUrl, videoPoster]);
 
   useEffect(() => {
     let alive = true;

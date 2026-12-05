@@ -103,16 +103,25 @@ export default function HeroSection({
   });
 
   const slides = useMemo(() => section?.data?.slides || [], [section?.data?.slides]);
-  const images = useMemo(() => {
-    const fromSlides = slides.map((item) => item?.imageUrl).filter(Boolean);
+  const cmsImages = useMemo(() => {
+    const fromSlides = slides
+      .map((item) =>
+        typeof item?.imageUrl === "string" ? item.imageUrl.trim() : "",
+      )
+      .filter(Boolean);
     const sectionImage =
       typeof section?.data?.imageUrl === "string"
         ? section.data.imageUrl.trim()
         : "";
-    const list = [brandBanner, sectionImage, ...fromSlides].filter(Boolean);
+    const list = [...fromSlides, sectionImage].filter(Boolean);
     return list.filter((src, index) => list.indexOf(src) === index);
   }, [slides, section?.data?.imageUrl]);
+  const images = useMemo(
+    () => (cmsImages.length ? cmsImages : [brandBanner]),
+    [cmsImages],
+  );
   const videoItems = useMemo(() => {
+    if (cmsImages.length) return [];
     const fromSlides = slides
       .map((item, index) => {
         const videoUrl =
@@ -141,7 +150,7 @@ export default function HeroSection({
       return [{ videoUrl: HERO_VIDEO_URL, imageUrl: "", index: -1 }];
     }
     return [];
-  }, [slides, section?.data?.videoUrl, section?.data?.imageUrl]);
+  }, [slides, section?.data?.videoUrl, section?.data?.imageUrl, cmsImages.length]);
   const videoUrls = useMemo(
     () => videoItems.map((item) => item.videoUrl),
     [videoItems],
@@ -149,10 +158,10 @@ export default function HeroSection({
   const poster = useMemo(() => {
     const first = videoItems[0];
     return (
+      images[0] ||
       videoPosterUrl ||
       first?.imageUrl ||
       getDrivePosterUrl(first?.videoUrl || "") ||
-      images[0] ||
       section?.data?.imageUrl ||
       brandBanner
     );
