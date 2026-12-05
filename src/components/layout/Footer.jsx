@@ -113,7 +113,14 @@ export default function Footer() {
   const { contact, footer } = useSiteData();
   const companyName =
     t(contact?.companyName, locale) || t(UI.brandLabel, locale);
-  const description = t(footer?.body, locale) || t(contact?.about, locale);
+  const sloganText = t(UI.brandSlogan, locale);
+  const rawDescription = t(footer?.body, locale) || t(contact?.about, locale);
+  const description =
+    rawDescription &&
+    rawDescription.trim() !== sloganText.trim() &&
+    !rawDescription.includes(sloganText)
+      ? rawDescription
+      : "";
   const title = t(footer?.title, locale);
   const address = t(contact?.address, locale);
   const phones = contact?.phones || [];
@@ -161,8 +168,9 @@ export default function Footer() {
             <Link to="/" className="inline-flex">
               <BrandLockup
                 alt={companyName || title}
+                className="inline-flex flex-col items-start gap-3"
                 logoClassName="h-10 w-auto max-w-[180px] object-contain"
-                sloganClassName="max-w-[16rem] text-sm font-semibold leading-snug text-white"
+                sloganClassName="h-8 w-auto max-w-[240px] object-contain object-right md:h-9"
               />
             </Link>
             {description ? (

@@ -3,9 +3,9 @@ import SiteLogo from "@/components/ui/SiteLogo";
 import BrandSlogan from "@/components/ui/BrandSlogan";
 
 export default function BrandLockup({
-  className = "inline-flex flex-col items-start gap-2.5",
+  className = "inline-flex flex-col items-start gap-3",
   logoClassName = "h-14 w-auto max-w-[7rem] object-contain",
-  sloganClassName = "max-w-[16rem] text-sm font-semibold leading-snug text-white md:text-base",
+  sloganClassName = "h-8 w-auto max-w-[16rem] object-contain object-right md:h-9",
   alt = "",
   variant = "white",
   loading,
@@ -18,7 +18,12 @@ export default function BrandLockup({
         loading={loading}
         className={logoClassName}
       />
-      <BrandSlogan className={sloganClassName} />
+      <BrandSlogan
+        variant={variant}
+        alt={alt}
+        loading={loading}
+        className={sloganClassName}
+      />
     </div>
   );
 }
