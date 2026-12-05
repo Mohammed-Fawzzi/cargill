@@ -5,7 +5,6 @@ import AccentHeading from "@/components/ui/AccentHeading";
 import ScrollWords from "@/components/ui/ScrollWords";
 import { useLocale } from "@/context/LocaleContext";
 import { useSiteData } from "@/context/SiteDataContext";
-import { getArticles } from "@/services/cms/articles";
 import { getCategories, getProducts } from "@/services/cms/products";
 import { t } from "@/lib/i18n";
 import { UI } from "@/data/uiCopy";
@@ -58,16 +57,9 @@ export default function ValuesTrio() {
     queryFn: getCategories,
     staleTime: 1000 * 60 * 5,
   });
-  const articlesQuery = useQuery({
-    queryKey: ["cms", "articles"],
-    queryFn: getArticles,
-    staleTime: 1000 * 60 * 5,
-  });
-
   const stats = useMemo(() => {
     const products = productsQuery.data?.length || 0;
     const categories = categoriesQuery.data?.length || 0;
-    const articles = articlesQuery.data?.length || 0;
     return [
       products > 0
         ? { value: products, label: t(UI.nav.products, locale) }
@@ -75,16 +67,8 @@ export default function ValuesTrio() {
       categories > 0
         ? { value: categories, label: t(UI.allCategories, locale) }
         : null,
-      articles > 0
-        ? { value: articles, label: t(UI.nav.articles, locale) }
-        : null,
     ].filter(Boolean);
-  }, [
-    productsQuery.data,
-    categoriesQuery.data,
-    articlesQuery.data,
-    locale,
-  ]);
+  }, [productsQuery.data, categoriesQuery.data, locale]);
 
   const lead = stats[0];
   const rest = stats.slice(1);
