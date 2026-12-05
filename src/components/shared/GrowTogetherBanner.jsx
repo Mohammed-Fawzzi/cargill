@@ -28,7 +28,7 @@ export default function GrowTogetherBanner() {
 
   return (
     <motion.section
-      data-home-bg="#181060"
+      data-home-bg="#0A0820"
       className="bg-transparent py-14 md:py-16"
       initial={reducedMotion ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
