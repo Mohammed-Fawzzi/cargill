@@ -69,7 +69,7 @@ export default function ValuesTrio() {
               alt={companyName}
               className="relative mt-4 inline-flex flex-col items-start gap-2.5"
               logoClassName="h-8 w-auto max-w-[8.5rem] object-contain md:h-9"
-              sloganClassName="h-7 w-auto max-w-[14rem] object-contain object-right md:h-8"
+              sloganClassName="max-w-[14rem] text-sm font-semibold leading-snug text-white md:text-base"
             />
 
             {points.length ? (
