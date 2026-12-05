@@ -6,13 +6,20 @@ export function isLocale(value) {
   return value === "ar" || value === "en";
 }
 
+function withTagline(text) {
+  return String(text || "").replaceAll(
+    /حلول زراعية متكاملة لحماية المحصول وتغذية النبات\.?/g,
+    "نزرع الثقة لنحصد المستقبل",
+  );
+}
+
 export function t(value, locale = DEFAULT_LOCALE) {
-  if (typeof value === "string") return value;
+  if (typeof value === "string") return withTagline(value);
   if (!value || typeof value !== "object") return "";
   const primary = String(value[locale] ?? "").trim();
-  if (primary) return primary;
+  if (primary) return withTagline(primary);
   const other = locale === "ar" ? value.en : value.ar;
-  return String(other ?? "").trim();
+  return withTagline(String(other ?? "").trim());
 }
 
 export function dirFor(locale) {

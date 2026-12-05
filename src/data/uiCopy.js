@@ -56,8 +56,8 @@ export const UI = {
   clearFilters: { ar: "مسح الفلاتر", en: "Clear filters" },
   viewDetails: { ar: "عرض التفاصيل", en: "View details" },
   productsIntro: {
-    ar: "نزرع الثقة لنحصد المستقبل.",
-    en: "Integrated solutions for crop protection and plant nutrition.",
+    ar: "نزرع الثقة لنحصد المستقبل",
+    en: "We sow trust to harvest the future",
   },
   resultsCount: { ar: "نتيجة", en: "results" },
   productsCount: { ar: "منتج", en: "products" },
