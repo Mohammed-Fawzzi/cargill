@@ -19,9 +19,9 @@ export default function Loading({ label }) {
         <BrandLockup
           alt={text}
           loading="eager"
-          showLogo={false}
           className="inline-flex flex-col items-center gap-3 text-center"
-          caClassName="h-16 w-auto max-w-full object-contain sm:h-[4.5rem]"
+          logoClassName="h-12 w-auto max-w-full object-contain sm:h-14"
+          caClassName="h-20 w-auto max-w-[9rem] object-contain opacity-30 sm:h-24"
           sloganClassName="max-w-[18rem] text-sm font-semibold leading-snug text-white sm:text-base"
         />
       </div>
