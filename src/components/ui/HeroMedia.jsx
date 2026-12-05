@@ -36,10 +36,12 @@ export default function HeroMedia({
   posterUrl = "",
   ready = true,
   playWhen = true,
+  loop,
   slot = "hero",
   className = "",
   videoClassName = "",
   onStateChange,
+  onPlaylistEnd,
 }) {
   const aRef = useRef(null);
   const bRef = useRef(null);
@@ -66,8 +68,11 @@ export default function HeroMedia({
   const firstSrc = list[0] || "";
   const videoSrc = list[index] || firstSrc;
   const multi = list.length > 1;
+  const shouldLoop = typeof loop === "boolean" ? loop : !multi;
   const allowed = Boolean(ready && list.length && shouldPlayHeroVideo());
   const wantVideo = Boolean(allowed && !failed);
+  const onPlaylistEndRef = useRef(onPlaylistEnd);
+  onPlaylistEndRef.current = onPlaylistEnd;
   const posterSrc = useMemo(() => {
     if (typeof posterUrl === "string" && posterUrl.trim()) return posterUrl.trim();
     const raw =
@@ -368,15 +373,24 @@ export default function HeroMedia({
       const node = event.currentTarget;
       if (node !== nodes[activeRef.current]) return;
       if (busyRef.current || handoffRef.current) return;
-      if (!multi) {
-        try {
-          node.currentTime = 0;
-          const run = node.play();
-          if (run?.catch) run.catch(() => {});
-        } catch {}
+      if (multi) {
+        const next = (indexRef.current + 1) % listRef.current.length;
+        if (next === 0 && !shouldLoop) {
+          onPlaylistEndRef.current?.();
+          return;
+        }
+        advance();
         return;
       }
-      advance();
+      if (!shouldLoop) {
+        onPlaylistEndRef.current?.();
+        return;
+      }
+      try {
+        node.currentTime = 0;
+        const run = node.play();
+        if (run?.catch) run.catch(() => {});
+      } catch {}
     };
 
     const onError = (event) => {
@@ -446,7 +460,7 @@ export default function HeroMedia({
       nodes[0].removeEventListener("loadeddata", onLoaded);
       nodes[0].removeEventListener("canplay", onLoaded);
     };
-  }, [wantVideo, listKey, multi, firstSrc]);
+  }, [wantVideo, listKey, multi, firstSrc, shouldLoop]);
 
   useEffect(() => {
     if (!wantVideo || !visible || !framedRef.current) return;
@@ -508,7 +522,7 @@ export default function HeroMedia({
         muted
         autoPlay
         playsInline
-        loop={!multi}
+        loop={shouldLoop && !multi}
         preload="auto"
         referrerPolicy="no-referrer"
         aria-hidden="true"
@@ -523,7 +537,7 @@ export default function HeroMedia({
         muted
         autoPlay
         playsInline
-        loop={!multi}
+        loop={shouldLoop && !multi}
         preload="auto"
         referrerPolicy="no-referrer"
         aria-hidden="true"
