@@ -49,18 +49,8 @@ export default function Home() {
 
   const [wantIntro] = useState(() => shouldPlayHomeIntro());
   const [introDone, setIntroDone] = useState(() => !shouldPlayHomeIntro());
-  const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== "undefined" ? window.innerWidth < 768 : false,
-  );
   const [videoPoster, setVideoPoster] = useState("");
   const [posterReady, setPosterReady] = useState(false);
-
-  useEffect(() => {
-    const sync = () => setIsMobile(window.innerWidth < 768);
-    sync();
-    window.addEventListener("resize", sync);
-    return () => window.removeEventListener("resize", sync);
-  }, []);
 
   const heroSlides = useMemo(() => homepageSlideImages(hero), [hero]);
 
