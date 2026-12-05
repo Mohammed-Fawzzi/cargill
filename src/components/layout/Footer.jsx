@@ -171,7 +171,7 @@ export default function Footer() {
                 className="inline-flex flex-col items-start gap-3"
                 logoClassName="h-10 w-auto max-w-[180px] object-contain"
                 caClassName="h-24 w-auto object-contain opacity-30"
-                sloganClassName="max-w-[16rem] text-sm font-semibold leading-snug text-white"
+                sloganClassName="text-2xl font-extrabold leading-none tracking-tight text-white md:text-3xl"
               />
             </Link>
             {description ? (

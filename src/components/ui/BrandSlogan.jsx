@@ -4,7 +4,7 @@ import { t } from "@/lib/i18n";
 import { UI } from "@/data/uiCopy";
 
 export default function BrandSlogan({
-  className = "text-base font-semibold leading-snug text-white",
+  className = "text-2xl font-extrabold leading-none tracking-tight text-white",
   as: Tag = "p",
 }) {
   const { locale } = useLocale();

@@ -60,8 +60,8 @@ export const UI = {
     en: "We cultivate trust to harvest the future",
   },
   brandSlogan: {
-    ar: "نزرع الثقة لنحصد المستقبل",
-    en: "We cultivate trust to harvest the future",
+    ar: "كارجيل",
+    en: "Cargill",
   },
   resultsCount: { ar: "نتيجة", en: "results" },
   productsCount: { ar: "منتج", en: "products" },
