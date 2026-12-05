@@ -170,7 +170,8 @@ export default function Footer() {
                 alt={companyName || title}
                 className="inline-flex flex-col items-start gap-3"
                 logoClassName="h-10 w-auto max-w-[180px] object-contain"
-                sloganClassName="h-8 w-auto max-w-[240px] object-contain object-right md:h-9"
+                caClassName="h-11 w-auto max-w-[5rem] object-contain"
+                sloganClassName="max-w-[16rem] text-sm font-semibold leading-snug text-white"
               />
             </Link>
             {description ? (
