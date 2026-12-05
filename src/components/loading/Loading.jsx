@@ -15,13 +15,13 @@ export default function Loading({ label }) {
       aria-live="polite"
       aria-label={text}
     >
-      <div className="loading-logo-pulse flex shrink-0 items-center justify-center overflow-hidden px-2">
+      <div className="loading-logo-pulse flex shrink-0 items-center justify-center px-2">
         <BrandLockup
           alt={text}
           loading="eager"
-          className="inline-flex flex-col items-center gap-3 text-center"
-          logoClassName="h-12 w-auto max-w-full object-contain sm:h-14"
-          caClassName="h-20 w-auto max-w-[9rem] object-contain opacity-30 sm:h-24"
+          className="inline-flex flex-col items-center gap-4 text-center"
+          logoClassName="h-12 w-auto max-w-[14rem] object-contain sm:h-14"
+          caClassName="h-28 w-auto object-contain opacity-35 sm:h-32"
           sloganClassName="max-w-[18rem] text-sm font-semibold leading-snug text-white sm:text-base"
         />
       </div>
